@@ -1,0 +1,406 @@
+/* 共通の配色とページ全体のレイアウト */
+:root {
+  color-scheme: dark;
+  --bg: #0c1020;
+  --card: #171d32;
+  --text: #f8f9ff;
+  --muted: #aeb8d2;
+  --line: #303a55;
+  --accent: #ffd166;
+  --purple: #a89bff;
+}
+
+* {
+  box-sizing: border-box;
+}
+
+body {
+  margin: 0;
+  min-height: 100vh;
+  font-family: system-ui, -apple-system, "Segoe UI", sans-serif;
+  color: var(--text);
+  background:
+    radial-gradient(ellipse at 15% 0%, #302052 0, transparent 45%),
+    radial-gradient(ellipse at 100% 40%, #163b59 0, transparent 46%),
+    var(--bg);
+}
+
+main {
+  max-width: 700px;
+  margin: auto;
+  padding: 36px 18px 48px;
+}
+
+/* ヘッダーと抽選対象の総数 */
+header {
+  display: flex;
+  justify-content: space-between;
+  align-items: center;
+  gap: 12px;
+  margin-bottom: 22px;
+}
+
+.brand {
+  font-weight: 900;
+  letter-spacing: .1em;
+  font-size: 15px;
+}
+
+.badge {
+  font-size: 12px;
+  border: 1px solid var(--line);
+  border-radius: 999px;
+  padding: 7px 12px;
+  color: var(--muted);
+  white-space: nowrap;
+}
+
+/* 抽選カードの見出しと説明 */
+.card {
+  background: linear-gradient(140deg, #1e2540, #14192b);
+  border: 1px solid var(--line);
+  border-radius: 26px;
+  padding: 30px 24px;
+  box-shadow: 0 24px 70px #0005;
+  text-align: center;
+}
+
+.eyebrow {
+  color: var(--purple);
+  font-size: 12px;
+  letter-spacing: .16em;
+  font-weight: 800;
+  margin: 0 0 8px;
+}
+
+h1 {
+  font-size: clamp(25px, 6vw, 40px);
+  margin: 0;
+  letter-spacing: -.04em;
+}
+
+.sub {
+  font-size: 14px;
+  color: var(--muted);
+  line-height: 1.7;
+  margin: 10px 0 26px;
+}
+
+/* 抽選中と結果確定時の表示 */
+.display {
+  position: relative;
+  display: grid;
+  place-items: center;
+  min-height: 190px;
+  padding: 22px 12px;
+  background: #0e1325;
+  border: 1px solid #424c70;
+  border-radius: 20px;
+  overflow: hidden;
+}
+
+.display::before {
+  content: '';
+  position: absolute;
+  inset: 0;
+  background: radial-gradient(ellipse at 50% 100%, #6a54c52b, transparent 70%);
+  pointer-events: none;
+}
+
+.display > div {
+  position: relative;
+  max-width: 100%;
+}
+
+.symbol {
+  display: block;
+  color: var(--accent);
+  font-size: 26px;
+  margin-bottom: 12px;
+}
+
+.name {
+  font-weight: 900;
+  font-size: clamp(25px, 7vw, 44px);
+  overflow-wrap: anywhere;
+  line-height: 1.25;
+}
+
+.status {
+  font-size: 12px;
+  color: var(--muted);
+  margin-top: 12px;
+  letter-spacing: .09em;
+}
+
+.rolling .name {
+  color: var(--purple);
+}
+
+.picked {
+  border-color: var(--accent);
+  box-shadow: 0 0 35px #ffd16622;
+}
+
+.picked .name {
+  color: var(--accent);
+}
+
+/* ボタンの共通設定と抽選ボタン */
+button {
+  font: inherit;
+  cursor: pointer;
+  border: 0;
+  border-radius: 14px;
+  font-weight: 800;
+}
+
+button:focus-visible,
+summary:focus-visible {
+  outline: 3px solid var(--purple);
+  outline-offset: 4px;
+}
+
+.draw {
+  width: 100%;
+  padding: 17px;
+  margin-top: 22px;
+  color: #191526;
+  background: linear-gradient(100deg, #ffd166, #ffad65);
+  font-size: 18px;
+  box-shadow: 0 8px 20px #ffb65a26;
+}
+
+.draw:disabled {
+  opacity: .55;
+  cursor: wait;
+}
+
+.draw:not(:disabled):hover {
+  filter: brightness(1.1);
+}
+
+.draw:not(:disabled):active {
+  transform: scale(.985);
+}
+
+.info {
+  display: flex;
+  justify-content: center;
+  gap: 16px;
+  flex-wrap: wrap;
+  font-size: 12px;
+  color: var(--muted);
+  margin: 15px 0 0;
+}
+
+/* 履歴と対象一覧で使うパネル */
+.panel {
+  margin-top: 18px;
+  border: 1px solid var(--line);
+  border-radius: 18px;
+  padding: 18px;
+  background: #14192bd9;
+}
+
+.panel-head {
+  display: flex;
+  align-items: center;
+  justify-content: space-between;
+  gap: 10px;
+}
+
+h2 {
+  font-size: 15px;
+  margin: 0;
+}
+
+/* 履歴のクリアボタンと履歴の各項目 */
+.clear {
+  background: transparent;
+  color: var(--muted);
+  border: 1px solid var(--line);
+  padding: 7px 12px;
+  font-size: 12px;
+}
+
+.clear:disabled {
+  opacity: .4;
+  cursor: default;
+}
+
+.history {
+  display: flex;
+  gap: 8px;
+  flex-wrap: wrap;
+  margin-top: 14px;
+}
+
+.chip {
+  border: 1px solid var(--line);
+  background: #202741;
+  color: #eef0ff;
+  border-radius: 9px;
+  padding: 7px 11px;
+  font-size: 13px;
+}
+
+.empty {
+  font-size: 13px;
+  color: var(--muted);
+}
+
+/* 折りたたみ式の抽選対象一覧 */
+summary {
+  cursor: pointer;
+  font-size: 14px;
+  font-weight: 700;
+  color: var(--muted);
+}
+
+.roster {
+  display: grid;
+  grid-template-columns: repeat(auto-fit, minmax(120px, 1fr));
+  gap: 8px;
+  margin-top: 16px;
+}
+
+.roster span {
+  font-size: 12px;
+  background: #202741;
+  padding: 8px;
+  border-radius: 8px;
+  overflow-wrap: anywhere;
+}
+
+/* 出典と注意事項 */
+footer {
+  font-size: 11px;
+  text-align: center;
+  line-height: 1.7;
+  color: var(--muted);
+  margin-top: 20px;
+}
+
+a {
+  color: var(--purple);
+}
+
+/* 端末の設定に合わせて動きを抑える */
+@media (prefers-reduced-motion: reduce) {
+  * {
+    scroll-behavior: auto !important;
+    transition: none !important;
+  }
+}
+
+/* 効果音の切り替え */
+.sound-control {
+  display: flex;
+  justify-content: center;
+  align-items: center;
+  gap: 12px;
+  margin-top: 18px;
+}
+
+.sound-toggle {
+  background: #202741;
+  color: var(--text);
+  border: 1px solid var(--line);
+  padding: 9px 15px;
+  font-size: 13px;
+}
+
+.sound-toggle[aria-pressed="false"] {
+  color: var(--muted);
+}
+
+/* ポケモンの画像と読み込み中の表示 */
+.art-stage {
+  width: clamp(170px, 52vw, 270px);
+  height: clamp(170px, 52vw, 270px);
+  position: relative;
+  margin: 0 auto 12px;
+  display: grid;
+  place-items: center;
+  isolation: isolate;
+}
+
+.art-stage::before {
+  content: '';
+  position: absolute;
+  width: 77%;
+  aspect-ratio: 1;
+  border-radius: 50%;
+  background: radial-gradient(circle, #705bba45, transparent 70%);
+  z-index: -1;
+}
+
+.art-stage img {
+  width: 100%;
+  height: 100%;
+  object-fit: contain;
+  filter: drop-shadow(0 10px 15px #0007);
+}
+
+.art-stage img[hidden],
+.art-placeholder[hidden] {
+  display: none;
+}
+
+.art-placeholder {
+  font-size: 80px;
+  font-weight: 900;
+  color: #766caa;
+  opacity: .7;
+}
+
+.art-note {
+  position: absolute;
+  bottom: 0;
+  font-size: 11px;
+  color: var(--muted);
+  background: #0e1325bf;
+  border-radius: 7px;
+  padding: 3px 7px;
+}
+
+.art-note:empty {
+  display: none;
+}
+
+/* 抽選中と結果表示時のアニメーション */
+.rolling .art-placeholder {
+  animation: pulse .35s alternate infinite;
+}
+
+.picked .art-stage img:not([hidden]) {
+  animation: reveal .32s ease-out;
+}
+
+@keyframes reveal {
+  from {
+    transform: scale(.8);
+    opacity: .25;
+  }
+
+  to {
+    transform: scale(1);
+    opacity: 1;
+  }
+}
+
+@keyframes pulse {
+  to {
+    opacity: .28;
+    transform: scale(.9);
+  }
+}
+
+/* 端末の設定に合わせて動きを抑える */
+@media (prefers-reduced-motion: reduce) {
+  .rolling .art-placeholder,
+  .picked .art-stage img {
+    animation: none !important;
+  }
+}

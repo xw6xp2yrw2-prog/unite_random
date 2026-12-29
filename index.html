@@ -1,0 +1,79 @@
+<!DOCTYPE html>
+<html lang="ja">
+  <head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1">
+    <title>UNITE RANDOM PICK</title>
+    <link rel="stylesheet" href="css/unite_roulette_pokeapi.css">
+    <script src="js/unite_roulette_pokeapi.js" defer></script>
+  </head>
+
+  <body>
+    <main>
+      <!-- ヘッダーの総数は抽選対象一覧から計算する -->
+      <header>
+        <div class="brand">UNITE / RANDOM PICK</div>
+        <div class="badge" id="badge"></div>
+      </header>
+
+      <section class="card">
+        <p class="eyebrow">RANDOM POKÉMON SELECTOR</p>
+        <h1>今日の相棒を決めよう。</h1>
+        <p class="sub">全プレイアブルポケモンから、ランダムに1体を選出。</p>
+
+        <!-- 結果の画像が読み込まれるまでは記号を表示する -->
+        <div class="display" id="display">
+          <div>
+            <div class="art-stage" id="artStage">
+              <span class="art-placeholder" id="artPlaceholder" aria-hidden="true">?</span>
+              <img id="pokemonArt" alt="" hidden decoding="async" referrerpolicy="no-referrer">
+              <span class="art-note" id="artNote" aria-live="polite"></span>
+            </div>
+
+            <!-- 演出中の名前は読み上げず、抽選状況と確定結果を通知する -->
+            <div class="name" id="name" aria-hidden="true">???</div>
+            <div class="status" id="status" role="status" aria-live="polite">抽選準備完了</div>
+          </div>
+        </div>
+
+        <!-- 抽選ボタンと各ポケモンの選出確率 -->
+        <button class="draw" id="draw" type="button">ランダム抽選</button>
+        <div class="info">
+          <span id="odds"></span>
+          <span>重複あり・完全ランダム</span>
+        </div>
+
+        <!-- 効果音のオン・オフ -->
+        <div class="sound-control">
+          <button class="sound-toggle" id="sound" type="button" aria-pressed="true">
+            🔊 効果音 ON
+          </button>
+        </div>
+      </section>
+
+      <!-- 抽選履歴は新しい順に最大10件表示する -->
+      <section class="panel">
+        <div class="panel-head">
+          <h2>抽選履歴（直近10回）</h2>
+          <button id="clear" class="clear" type="button">クリア</button>
+        </div>
+        <div class="history" id="history"></div>
+      </section>
+
+      <!-- 抽選対象の名前は初期表示時に JavaScript で追加する -->
+      <details class="panel">
+        <summary id="rosterTitle">抽選対象一覧</summary>
+        <div class="roster" id="roster"></div>
+      </details>
+
+      <!-- データの出典とオフライン利用時の注意事項 -->
+      <footer>
+        2026年12月29日確認の
+        <a href="https://www.pokemonunite.jp/ja/pokemon/" target="_blank" rel="noopener noreferrer">公式ポケモン一覧</a>
+        をもとに作成。<br>
+        画像取得：<a href="https://pokeapi.co/" target="_blank" rel="noopener noreferrer">PokéAPI</a>（画像表示にはインターネット接続が必要です）<br>
+        非公式ファンツール・抽選はオフライン対応。ポケモン名・画像は各権利者に帰属します。
+      </footer>
+    </main>
+  </body>
+</html>
