@@ -219,13 +219,13 @@ function clearHistory() {
 const masterVolume = 0.16;
 const resultSounds = new Map([
   ['地雷', loadResultSound('dededon.mp3')],
-  ['MUR', loadResultSound('MUR「ﾎﾟｯﾁｬﾏ･･･」.mp3')],
+  ['MUR', loadResultSound('MUR「ﾎﾟｯﾁｬﾏ･･･」.mp3', 2)],
 ]);
 
-function loadResultSound(file) {
+function loadResultSound(file, volumeScale = 1) {
   if (!window.Audio) return null;
   const sound = new window.Audio(file);
-  sound.volume = masterVolume;
+  sound.volume = Math.min(1, masterVolume * volumeScale);
   return sound;
 }
 
