@@ -2,7 +2,7 @@
 
 // 抽選対象は登録順に表示する。id は PokéAPI の画像取得に使う。
 // role にはバトルスタイルの名前から「型」を省いて記録する。
-// 専用の決定音を鳴らすポケモンには、同じ行に comment: '地雷' を付ける。
+// comment に「地雷」または「MUR」を指定すると、確定時に対応する MP3 を再生する。
 const pokemonData = {
   'ピカチュウ': { id: 25, role: 'アタック' },
   'リザードン': { id: 6, role: 'バランス' },
@@ -81,7 +81,7 @@ const pokemonData = {
   'ラティオス': { id: 381, role: 'アタック', comment: '地雷' },
   'ラティアス': { id: 380, role: 'サポート', comment: '地雷' },
   'パーモット': { id: 923, role: 'バランス' },
-  'エンペルト': { id: 395, role: 'バランス' },
+  'エンペルト': { id: 395, role: 'バランス', comment: 'MUR' },
   'メガルカリオ': { id: 10059, role: 'バランス' },
   'メガリザードンX': { id: 10034, role: 'バランス' },
   'ダダリン': { id: 781, role: 'バランス' },
@@ -155,7 +155,7 @@ function toggleRole(role) {
   renderRoster();
 
   // 前の結果は履歴に残し、表示と読み込み中の画像をリセットする。
-  jiraiSound?.pause();
+  stopResultSound();
   resetArt();
   byId('display').classList.remove('picked');
   byId('name').textContent = '???';
@@ -217,8 +217,22 @@ function clearHistory() {
 
 // 通常の効果音は Web Audio API で合成し、専用の決定音は HTML と同じ場所から読み込む。
 const masterVolume = 0.16;
-const jiraiSound = window.Audio ? new window.Audio('dededon.mp3') : null;
-if (jiraiSound) jiraiSound.volume = masterVolume;
+const resultSounds = new Map([
+  ['地雷', loadResultSound('dededon.mp3')],
+  ['MUR', loadResultSound('MUR「ﾎﾟｯﾁｬﾏ･･･」.mp3')],
+]);
+
+function loadResultSound(file) {
+  if (!window.Audio) return null;
+  const sound = new window.Audio(file);
+  sound.volume = masterVolume;
+  return sound;
+}
+
+// 再抽選・ロール変更・消音のときは、前の決定音を止める。
+function stopResultSound() {
+  for (const sound of resultSounds.values()) sound?.pause();
+}
 
 let soundEnabled = true;
 let audioContext = null;
@@ -256,7 +270,7 @@ function toggleSound() {
   if (soundEnabled) {
     prepareAudio();
   } else {
-    jiraiSound?.pause();
+    stopResultSound();
   }
   if (audioMaster) audioMaster.gain.value = soundEnabled ? masterVolume : 0;
 }
@@ -294,14 +308,15 @@ function playTick(step) {
   tone(420 + step * 16, 0, 0.045, 'triangle', 0.15);
 }
 
-// 「地雷」のときは通常の決定音を MP3 に切り替え、連続で選ばれても先頭から鳴らす。
+// 専用の決定音があれば、連続で選ばれた場合も先頭から鳴らす。
 async function playResult(name) {
   if (!soundEnabled) return;
 
-  if (pokemonData[name].comment === '地雷' && jiraiSound) {
+  const sound = resultSounds.get(pokemonData[name].comment);
+  if (sound) {
     try {
-      jiraiSound.currentTime = 0;
-      await jiraiSound.play();
+      sound.currentTime = 0;
+      await sound.play();
       return;
     } catch (error) {
       // 消音や次の抽選で中断した場合は無音のままにし、読み込み失敗時は通常音を使う。
@@ -313,6 +328,7 @@ async function playResult(name) {
   notes.forEach((note, i) => tone(note, i * 0.085, 0.24, 'triangle', 0.24));
   [523.25, 659.25, 783.99].forEach((note) => tone(note, 0.34, 0.48, 'sine', 0.13));
 }
+
 
 // 画像取得は結果の確定後に行い、一度表示できた URL を ID ごとに記録する。
 const imageCache = new Map();
@@ -443,7 +459,7 @@ function finish(result) {
 function draw() {
   const button = byId('draw');
   if (button.disabled) return;
-  jiraiSound?.pause();
+  stopResultSound();
 
   // 結果は演出の開始前に決める。途中で表示する名前は結果に影響しない。
   const audioReady = prepareAudio();
