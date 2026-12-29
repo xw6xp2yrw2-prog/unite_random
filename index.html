@@ -13,13 +13,18 @@
       <!-- ヘッダーの総数は抽選対象一覧から計算する -->
       <header>
         <div class="brand">UNITE / RANDOM PICK</div>
-        <div class="badge" id="badge"></div>
+        <div class="badge" id="badge" aria-live="polite"></div>
       </header>
 
       <section class="card">
         <p class="eyebrow">RANDOM POKÉMON SELECTOR</p>
         <h1>今日の相棒を決めよう。</h1>
-        <p class="sub">全プレイアブルポケモンから、ランダムに1体を選出。</p>
+
+        <!-- 登録済みのロールから選択ボタンを作り、抽選中はまとめて無効にする -->
+        <fieldset class="role-filter" id="roleFilter">
+          <legend>ロールを選択<span>（複数選択可）</span></legend>
+          <div class="role-options" id="roleOptions"></div>
+        </fieldset>
 
         <!-- 結果の画像が読み込まれるまでは記号を表示する -->
         <div class="display" id="display">
@@ -60,7 +65,7 @@
         <div class="history" id="history"></div>
       </section>
 
-      <!-- 抽選対象の名前は初期表示時に JavaScript で追加する -->
+      <!-- 選択中のロールに該当するポケモンだけを表示する -->
       <details class="panel">
         <summary id="rosterTitle">抽選対象一覧</summary>
         <div class="roster" id="roster"></div>

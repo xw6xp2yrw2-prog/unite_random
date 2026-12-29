@@ -79,11 +79,110 @@ h1 {
   letter-spacing: -.04em;
 }
 
-.sub {
+/* ロール選択。選択中はロールの色で塗り、チェックも付ける。 */
+.role-filter {
+  min-width: 0;
+  margin: 18px 0 20px;
+  padding: 0;
+  border: 0;
+}
+
+.role-filter legend {
+  margin: 0 auto 10px;
+  padding: 0;
   font-size: 14px;
+  font-weight: 700;
+}
+
+.role-filter legend span {
   color: var(--muted);
-  line-height: 1.7;
-  margin: 10px 0 26px;
+  font-size: 12px;
+  font-weight: 400;
+}
+
+.role-options {
+  display: grid;
+  grid-template-columns: repeat(6, minmax(0, 1fr));
+  gap: 6px;
+}
+
+.role-options button {
+  --role-color: #c2b8ff;
+  display: flex;
+  justify-content: center;
+  align-items: center;
+  gap: 4px;
+  min-height: 42px;
+  padding: 6px 2px;
+  color: var(--text);
+  background: #10162b;
+  border: 1px solid #424c70;
+  border-radius: 11px;
+  font-size: 12px;
+  white-space: nowrap;
+}
+
+.role-options [value="アタック"] { --role-color: #ff9698; }
+.role-options [value="バランス"] { --role-color: #d1a4ff; }
+.role-options [value="ディフェンス"] { --role-color: #76dfb2; }
+.role-options [value="スピード"] { --role-color: #83caff; }
+.role-options [value="サポート"] { --role-color: #ffd166; }
+
+.role-options button::before {
+  content: "";
+  width: 8px;
+  height: 8px;
+  border-radius: 50%;
+  background: var(--role-color);
+}
+
+.role-options button:enabled:hover,
+.role-options button[aria-pressed="true"] {
+  border-color: var(--role-color);
+}
+
+.role-options button[aria-pressed="true"] {
+  color: #10162b;
+  background: var(--role-color);
+}
+
+.role-options button[aria-pressed="true"]::before {
+  width: 6px;
+  height: 10px;
+  border: solid currentColor;
+  border-width: 0 2px 2px 0;
+  border-radius: 0;
+  transform: translateY(-1px) rotate(45deg);
+}
+
+.role-options button:disabled {
+  cursor: wait;
+  opacity: .7;
+}
+
+@media (max-width: 650px) {
+  .role-options {
+    grid-template-columns: repeat(3, minmax(0, 1fr));
+  }
+}
+
+@media (max-width: 380px) {
+  main {
+    padding-inline: 12px;
+  }
+
+  .card {
+    padding-inline: 12px;
+  }
+
+  .brand {
+    font-size: 13px;
+  }
+
+  .role-options button {
+    gap: 3px;
+    font-size: 11px;
+  }
 }
 
 /* 抽選中と結果確定時の表示 */
@@ -317,8 +416,9 @@ a {
 
 /* ポケモンの画像と読み込み中の表示 */
 .art-stage {
-  width: clamp(170px, 52vw, 270px);
-  height: clamp(170px, 52vw, 270px);
+  /* 画面が低いときは画像を縮め、ロールと抽選ボタンを近づける。 */
+  width: clamp(140px, min(52vw, 27vh), 270px);
+  aspect-ratio: 1;
   position: relative;
   margin: 0 auto 12px;
   display: grid;
@@ -367,6 +467,45 @@ a {
 
 .art-note:empty {
   display: none;
+}
+
+/* 縦幅が短い画面でも、ロールの選択から抽選までを見渡せるようにする。 */
+@media (max-height: 800px) {
+  main {
+    padding-top: 18px;
+  }
+
+  header {
+    margin-bottom: 14px;
+  }
+
+  .card {
+    padding-top: 18px;
+  }
+
+  .role-filter {
+    margin: 12px 0 14px;
+  }
+
+  .display {
+    padding-block: 16px;
+  }
+
+  .draw {
+    margin-top: 16px;
+    padding: 14px;
+  }
+}
+
+@media (max-height: 630px) {
+  .eyebrow {
+    display: none;
+  }
+
+  .art-stage {
+    width: clamp(96px, 19vh, 118px);
+    margin-bottom: 6px;
+  }
 }
 
 /* 抽選中と結果表示時のアニメーション */

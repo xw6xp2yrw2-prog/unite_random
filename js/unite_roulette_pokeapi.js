@@ -1,124 +1,178 @@
 'use strict';
 
 // 抽選対象は登録順に表示する。id は PokéAPI の画像取得に使う。
+// role にはバトルスタイルの名前から「型」を省いて記録する。
 // 専用の決定音を鳴らすポケモンには、同じ行に comment: '地雷' を付ける。
 const pokemonData = {
-  'ピカチュウ': { id: 25 },
-  'リザードン': { id: 6 },
-  'カビゴン': { id: 143 },
-  'イワパレス': { id: 558 },
-  'ゲッコウガ': { id: 658 },
-  'ルカリオ': { id: 448 },
-  'フシギバナ': { id: 3 },
-  'ファイアロー': { id: 663 },
-  'ワタシラガ': { id: 830 },
-  'バリヤード': { id: 122 },
-  'ゼラオラ': { id: 807 },
-  'エースバーン': { id: 815 },
-  'ゲンガー': { id: 94 },
-  'アローラキュウコン': { id: 10104, comment: '地雷' },
-  'カイリキー': { id: 68 },
-  'ウッウ': { id: 845 },
-  'プクリン': { id: 40 },
-  'ヤドラン': { id: 80 },
-  'アブソル': { id: 359 },
-  'ガブリアス': { id: 445 },
-  'サーナイト': { id: 282, comment: '地雷' },
-  'ハピナス': { id: 242 },
-  'カメックス': { id: 9 },
-  'マンムー': { id: 473 },
-  'ニンフィア': { id: 700 },
-  'ヨクバリス': { id: 820 },
-  'ジュナイパー': { id: 724 },
-  'アマージョ': { id: 763 },
-  'カイリュー': { id: 149 },
-  'オーロット': { id: 709 },
-  'ギルガルド': { id: 681 },
-  'フーパ': { id: 720 },
-  'ジュラルドン': { id: 884 },
-  'マリルリ': { id: 184, comment: '地雷' },
-  'エーフィ': { id: 196 },
-  'マフォクシー': { id: 655, comment: '地雷' },
-  'グレイシア': { id: 471 },
-  'マッシブーン': { id: 794 },
-  'バンギラス': { id: 248, comment: '地雷' },
-  'ミュウ': { id: 151 },
-  'ドードリオ': { id: 85 },
-  'ハッサム': { id: 212 },
-  'ピクシー': { id: 36 },
-  'ゾロアーク': { id: 571 },
-  'ヤミラミ': { id: 302, comment: '地雷' },
-  'ウーラオス': { id: 892 },
-  'ドラパルト': { id: 887, comment: '地雷' },
-  'キュワワー': { id: 764 },
-  'ザシアン': { id: 888 },
-  'ヌメルゴン': { id: 706, comment: '地雷' },
-  'ラプラス': { id: 131 },
-  'シャンデラ': { id: 609, comment: '地雷' },
-  'ブラッキー': { id: 197 },
-  'リーフィア': { id: 470 },
-  'インテレオン': { id: 818 },
-  'ミュウツーX': { id: 10043 },
-  'ミュウツーY': { id: 10044 },
-  'バシャーモ': { id: 257 },
-  'ミミッキュ': { id: 778 },
-  'マスカーニャ': { id: 908 },
-  'メタグロス': { id: 376 },
-  'ギャラドス': { id: 130 },
-  'ミライドン': { id: 1008 },
-  'タイレーツ': { id: 870 },
-  'ソウブレイズ': { id: 937 },
-  'ホウオウ': { id: 250, comment: '地雷' },
-  'グレンアルマ': { id: 936 },
-  'ダークライ': { id: 491 },
-  'コダック': { id: 54 },
-  'デカヌチャン': { id: 959, comment: '地雷' },
-  'ガラルギャロップ': { id: 10163 },
-  'スイクン': { id: 245 },
-  'アローラライチュウ': { id: 10100 },
-  'マホイップ': { id: 869 },
-  'ラティオス': { id: 381, comment: '地雷' },
-  'ラティアス': { id: 380, comment: '地雷' },
-  'パーモット': { id: 923 },
-  'エンペルト': { id: 395 },
-  'メガルカリオ': { id: 10059 },
-  'メガリザードンX': { id: 10034 },
-  'ダダリン': { id: 781 },
-  'シャワーズ': { id: 134 },
-  'メガギャラドス': { id: 10041 },
-  'メガリザードンY': { id: 10035 },
-  'ニャース': { id: 52 },
-  'ネギガナイト': { id: 865 },
-  'サンダー': { id: 145 },
-  'ファイヤー': { id: 146 },
-  'フリーザー': { id: 144 ,comment: '地雷'},
-  'バクフーン': { id: 157 },
-  'オーダイル': { id: 160 },
-  'メガニウム': { id: 154 },
-  'ラウドボーン': { id: 911 },
-  'ウェーニバル': { id: 914 },
-  'イベルタル': { id: 717 },
-  'パルキア': { id: 484 },
-  'レシラム': { id: 643 },
-  'ソルガレオ': { id: 791 },
-  'モルペコ': { id: 877 },
-  'ストリンダー': { id: 849 },
-  'サンダース': { id: 135 },
-  'ブースター': { id: 136 }
+  'ピカチュウ': { id: 25, role: 'アタック' },
+  'リザードン': { id: 6, role: 'バランス' },
+  'カビゴン': { id: 143, role: 'ディフェンス' },
+  'イワパレス': { id: 558, role: 'ディフェンス' },
+  'ゲッコウガ': { id: 658, role: 'アタック', comment: '地雷' },
+  'ルカリオ': { id: 448, role: 'バランス' },
+  'フシギバナ': { id: 3, role: 'アタック' },
+  'ファイアロー': { id: 663, role: 'スピード' },
+  'ワタシラガ': { id: 830, role: 'サポート' },
+  'バリヤード': { id: 122, role: 'サポート' },
+  'ゼラオラ': { id: 807, role: 'スピード' },
+  'エースバーン': { id: 815, role: 'アタック' },
+  'ゲンガー': { id: 94, role: 'スピード' },
+  'アローラキュウコン': { id: 10104, role: 'アタック', comment: '地雷' },
+  'カイリキー': { id: 68, role: 'バランス' },
+  'ウッウ': { id: 845, role: 'アタック' },
+  'プクリン': { id: 40, role: 'サポート' },
+  'ヤドラン': { id: 80, role: 'ディフェンス' },
+  'アブソル': { id: 359, role: 'スピード' },
+  'ガブリアス': { id: 445, role: 'バランス' },
+  'サーナイト': { id: 282, role: 'アタック', comment: '地雷' },
+  'ハピナス': { id: 242, role: 'サポート' },
+  'カメックス': { id: 9, role: 'ディフェンス' },
+  'マンムー': { id: 473, role: 'ディフェンス' },
+  'ニンフィア': { id: 700, role: 'アタック' },
+  'ヨクバリス': { id: 820, role: 'ディフェンス', comment: '地雷' },
+  'ジュナイパー': { id: 724, role: 'アタック', comment: '地雷' },
+  'アマージョ': { id: 763, role: 'バランス', comment: '地雷' },
+  'カイリュー': { id: 149, role: 'バランス' },
+  'オーロット': { id: 709, role: 'ディフェンス' },
+  'ギルガルド': { id: 681, role: 'バランス' },
+  'フーパ': { id: 720, role: 'サポート' },
+  'ジュラルドン': { id: 884, role: 'アタック' },
+  'マリルリ': { id: 184, role: 'バランス', comment: '地雷' },
+  'エーフィ': { id: 196, role: 'アタック' },
+  'マフォクシー': { id: 655, role: 'アタック', comment: '地雷' },
+  'グレイシア': { id: 471, role: 'アタック' },
+  'マッシブーン': { id: 794, role: 'バランス' },
+  'バンギラス': { id: 248, role: 'バランス', comment: '地雷' },
+  'ミュウ': { id: 151, role: 'アタック' },
+  'ドードリオ': { id: 85, role: 'スピード' },
+  'ハッサム': { id: 212, role: 'バランス' },
+  'ピクシー': { id: 36, role: 'サポート' },
+  'ゾロアーク': { id: 571, role: 'スピード' },
+  'ヤミラミ': { id: 302, role: 'サポート', comment: '地雷' },
+  'ウーラオス': { id: 892, role: 'バランス', comment: '地雷' },
+  'ドラパルト': { id: 887, role: 'アタック', comment: '地雷' },
+  'キュワワー': { id: 764, role: 'サポート', comment: '地雷' },
+  'ザシアン': { id: 888, role: 'バランス', comment: '地雷' },
+  'ヌメルゴン': { id: 706, role: 'ディフェンス', comment: '地雷' },
+  'ラプラス': { id: 131, role: 'ディフェンス', comment: '地雷' },
+  'シャンデラ': { id: 609, role: 'アタック', comment: '地雷' },
+  'ブラッキー': { id: 197, role: 'ディフェンス' },
+  'リーフィア': { id: 470, role: 'スピード' },
+  'インテレオン': { id: 818, role: 'アタック' },
+  'ミュウツーX': { id: 10043, role: 'バランス' },
+  'ミュウツーY': { id: 10044, role: 'アタック' },
+  'バシャーモ': { id: 257, role: 'バランス' },
+  'ミミッキュ': { id: 778, role: 'バランス' },
+  'マスカーニャ': { id: 908, role: 'スピード' },
+  'メタグロス': { id: 376, role: 'バランス' },
+  'ギャラドス': { id: 130, role: 'バランス' },
+  'ミライドン': { id: 1008, role: 'アタック' },
+  'タイレーツ': { id: 870, role: 'バランス', comment: '地雷' },
+  'ソウブレイズ': { id: 937, role: 'バランス' },
+  'ホウオウ': { id: 250, role: 'ディフェンス', comment: '地雷' },
+  'グレンアルマ': { id: 936, role: 'アタック' },
+  'ダークライ': { id: 491, role: 'スピード' },
+  'コダック': { id: 54, role: 'サポート' },
+  'デカヌチャン': { id: 959, role: 'バランス', comment: '地雷' },
+  'ガラルギャロップ': { id: 10163, role: 'スピード' },
+  'スイクン': { id: 245, role: 'バランス' },
+  'アローラライチュウ': { id: 10100, role: 'アタック' },
+  'マホイップ': { id: 869, role: 'サポート' },
+  'ラティオス': { id: 381, role: 'アタック', comment: '地雷' },
+  'ラティアス': { id: 380, role: 'サポート', comment: '地雷' },
+  'パーモット': { id: 923, role: 'バランス' },
+  'エンペルト': { id: 395, role: 'バランス' },
+  'メガルカリオ': { id: 10059, role: 'バランス' },
+  'メガリザードンX': { id: 10034, role: 'バランス' },
+  'ダダリン': { id: 781, role: 'バランス' },
+  'シャワーズ': { id: 134, role: 'ディフェンス' },
+  'メガギャラドス': { id: 10041, role: 'バランス' },
+  'メガリザードンY': { id: 10035, role: 'バランス' },
+  'ニャース': { id: 52, role: 'スピード' },
+  'ネギガナイト': { id: 865, role: 'バランス' },
+  'サンダー': { id: 145, role: 'アタック' },
+  'ファイヤー': { id: 146, role: 'バランス' },
+  'フリーザー': { id: 144, role: 'ディフェンス', comment: '地雷' },
+  'バクフーン': { id: 157, role: 'アタック' },
+  'オーダイル': { id: 160, role: 'バランス' },
+  'メガニウム': { id: 154, role: 'サポート' },
+  'ラウドボーン': { id: 911, role: 'アタック' },
+  'ウェーニバル': { id: 914, role: 'バランス' },
+  'イベルタル': { id: 717, role: 'アタック' },
+  'パルキア': { id: 484, role: 'バランス' },
+  'レシラム': { id: 643, role: 'アタック' },
+  'ソルガレオ': { id: 791, role: 'バランス' },
+  'モルペコ': { id: 877, role: 'スピード' },
+  'ストリンダー': { id: 849, role: 'アタック' },
+  'サンダース': { id: 135, role: 'スピード' },
+  'ブースター': { id: 136, role: 'バランス' }
 };
 const pokemon = Object.keys(pokemonData);
 
 const byId = (id) => document.getElementById(id);
 const reducedMotion = window.matchMedia('(prefers-reduced-motion: reduce)');
 
-// 初期表示の総数・確率・一覧は、抽選に使う同じデータから作る。
+// ロールを指定していないときは「すべて」として全員を抽選対象にする。
+const selectedRoles = new Set();
+let candidates = pokemon;
+
+function setupRoleFilter() {
+  const roles = new Set(pokemon.map((name) => pokemonData[name].role));
+  const options = byId('roleOptions');
+
+  for (const role of ['', ...roles]) {
+    const button = document.createElement('button');
+    button.type = 'button';
+    button.value = role;
+    button.textContent = role || 'すべて';
+    button.setAttribute('aria-pressed', String(role === ''));
+    button.addEventListener('click', () => toggleRole(role));
+    options.append(button);
+  }
+}
+
+function toggleRole(role) {
+  if (byId('roleFilter').disabled) return;
+
+  if (role === '') {
+    if (selectedRoles.size === 0) return;
+    selectedRoles.clear();
+  } else if (selectedRoles.has(role)) {
+    selectedRoles.delete(role);
+  } else {
+    selectedRoles.add(role);
+  }
+
+  const showAll = selectedRoles.size === 0;
+  for (const button of byId('roleOptions').children) {
+    const active = button.value === '' ? showAll : selectedRoles.has(button.value);
+    button.setAttribute('aria-pressed', String(active));
+  }
+
+  candidates = showAll
+    ? pokemon
+    : pokemon.filter((name) => selectedRoles.has(pokemonData[name].role));
+  renderRoster();
+
+  // 前の結果は履歴に残し、表示と読み込み中の画像をリセットする。
+  jiraiSound?.pause();
+  resetArt();
+  byId('display').classList.remove('picked');
+  byId('name').textContent = '???';
+  byId('status').textContent = '抽選準備完了';
+  byId('draw').textContent = 'ランダム抽選';
+}
+
+// 対象数・確率・一覧には実際に抽選する候補を使う。
 function renderRoster() {
-  byId('badge').textContent = `全 ${pokemon.length} 体`;
-  byId('odds').textContent = `各ポケモンの確率 ${(100 / pokemon.length).toFixed(2)}%`;
-  byId('rosterTitle').textContent = `抽選対象一覧（${pokemon.length}体）`;
+  const count = candidates.length;
+  byId('badge').textContent = `対象 ${count} 体`;
+  byId('odds').textContent = `各ポケモンの確率 ${(100 / count).toFixed(2)}%`;
+  byId('rosterTitle').textContent = `抽選対象一覧（${count}体）`;
 
   const roster = byId('roster');
-  for (const name of pokemon) {
+  roster.replaceChildren();
+  for (const name of candidates) {
     const item = document.createElement('span');
     item.textContent = name;
     roster.append(item);
@@ -366,9 +420,9 @@ async function showPokemonArt(name) {
   }
 }
 
-// 毎回すべてのポケモンから等確率で選ぶため、同じ結果が続くこともある。
+// ロールを複数選んだ場合も、対象のポケモン1体ごとに同じ確率で抽選する。
 function randomPick() {
-  return pokemon[Math.floor(Math.random() * pokemon.length)];
+  return candidates[Math.floor(Math.random() * candidates.length)];
 }
 
 // 画像の取得を待たずに結果と履歴を更新し、次の抽選を受け付ける。
@@ -376,11 +430,12 @@ function finish(result) {
   playResult(result);
   byId('name').textContent = result;
   showPokemonArt(result);
-  byId('status').textContent = `抽選結果：${result}`;
+  byId('status').textContent = `抽選結果：${result}（${pokemonData[result].role}）`;
   byId('display').classList.remove('rolling');
   byId('display').classList.add('picked');
   addToHistory(result);
 
+  byId('roleFilter').disabled = false;
   byId('draw').disabled = false;
   byId('draw').textContent = 'もう一度抽選';
 }
@@ -393,6 +448,7 @@ function draw() {
   // 結果は演出の開始前に決める。途中で表示する名前は結果に影響しない。
   const audioReady = prepareAudio();
   const result = randomPick();
+  byId('roleFilter').disabled = true;
   button.disabled = true;
   button.textContent = '抽選中…';
   byId('display').classList.remove('picked');
@@ -433,7 +489,8 @@ function draw() {
   animate();
 }
 
-// HTML の解析後に一覧と空の履歴を表示し、各ボタンの操作を受け付ける。
+// HTML の解析後にロール選択、対象一覧、履歴を初期化する。
+setupRoleFilter();
 renderRoster();
 renderHistory();
 byId('draw').addEventListener('click', draw);
